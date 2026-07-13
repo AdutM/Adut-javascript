@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fieldnote — Sign in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --moss: #2B3A2E;
+    --moss-deep: #17211A;
+    --parchment: #EDE7D8;
+    --rust: #B5622C;
+    --sage: #8FA085;
+    --ink: #1B1B16;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html, body{
+    margin:0; padding:0; height:100%;
+    font-family: 'Work Sans', sans-serif;
+    color: var(--ink);
+  }
+
+  body{
+    display:grid;
+    grid-template-columns: 1.1fr 1fr;
+    min-height:100vh;
+    background: var(--parchment);
+  }
+
+  /* ---------- LEFT: field panel ---------- */
+  .field{
+    position:relative;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255,255,255,0.05), transparent 40%),
+      linear-gradient(160deg, var(--moss) 0%, var(--moss-deep) 100%);
+    color: var(--parchment);
+    padding: 4.5rem 4rem;
+    display:flex;
+    flex-direction:column;
+    justify-content: space-between;
+    overflow:hidden;
+  }
+
+  .field::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(237,231,216,0.035) 0, rgba(237,231,216,0.035) 1px, transparent 1px, transparent 28px);
+    pointer-events:none;
+  }
+
+  .brand{
+    display:flex;
+    align-items:center;
+    gap: 0.65rem;
+    font-family:'Space Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sage);
+    z-index:1;
+  }
+
+  .brand svg{ width:22px; height:22px; }
+
+  .field-main{ z-index:1; max-width: 30rem; }
+
+  .field-main .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--rust);
+    letter-spacing: 0.1em;
+    margin-bottom: 1.1rem;
+    display:block;
+  }
+
+  .field-main h1{
+    font-family:'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(2.4rem, 4vw, 3.2rem);
+    line-height: 1.08;
+    margin: 0 0 1.4rem 0;
+    letter-spacing: -0.01em;
+  }
+
+  .field-main p{
+    font-size: 1.02rem;
+    line-height: 1.65;
+    color: rgba(237,231,216,0.75);
+    max-width: 30ch;
+  }
+
+  .specimen{
+    z-index:1;
+    font-family:'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: rgba(237,231,216,0.45);
+    display:flex;
+    justify-content: space-between;
+    border-top: 1px solid rgba(237,231,216,0.15);
+    padding-top: 1.2rem;
+  }
+
+  /* ---------- RIGHT: form panel ---------- */
+  .desk{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding: 3rem;
+    position:relative;
+  }
+
+  .card{
+    width: 100%;
+    max-width: 380px;
+  }
+
+  .card-head{ margin-bottom: 2.4rem; }
+
+  .card-head .tag{
+    font-family:'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--rust);
+    display:inline-block;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid rgba(181,98,44,0.35);
+    border-radius: 3px;
+    margin-bottom: 1.1rem;
+  }
+
+  .card-head h2{
+    font-family:'Fraunces', serif;
+    font-weight: 500;
+    font-size: 1.9rem;
+    margin: 0 0 0.5rem 0;
+    color: var(--moss-deep);
+  }
+
+  .card-head .sub{
+    font-size: 0.92rem;
+    color: #6b6a5f;
+  }
+
+  form{ display:flex; flex-direction:column; gap: 1.35rem; }
+
+  .field-group{ position:relative; }
+
+  .field-group label{
+    display:block;
+    font-family:'Space Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #6b6a5f;
+    margin-bottom: 0.55rem;
+  }
+
+  .field-group input{
+    width:100%;
+    padding: 0.78rem 0.9rem;
+    font-size: 0.98rem;
+    font-family:'Work Sans', sans-serif;
+    color: var(--ink);
+    background: #FFFDF8;
+    border: 1.5px solid #D8D0BC;
+    border-radius: 4px;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .field-group input::placeholder{ color: #B3AD9A; }
+
+  .field-group input:focus{
+    border-color: var(--rust);
+    box-shadow: 0 0 0 3px rgba(181,98,44,0.14);
+  }
+
+  .field-group input:focus-visible{
+    outline: 2px solid var(--rust);
+    outline-offset: 1px;
+  }
+
+  .field-group .stamp{
+    position:absolute;
+    right: 0.7rem;
+    top: 2.15rem;
+    font-family:'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: #B3AD9A;
+    opacity: 0;
+    transform: translateY(2px);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+    pointer-events:none;
+  }
+
+  .field-group input:focus ~ .stamp{
+    opacity: 1;
+    transform: translateY(0);
+    color: var(--rust);
+  }
+
+  .row-between{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    margin-top: -0.4rem;
+  }
+
+  .row-between label{
+    display:flex; align-items:center; gap: 0.5rem;
+    color: #58574d;
+    cursor:pointer;
+    font-family:'Work Sans', sans-serif;
+    letter-spacing:normal;
+    text-transform:none;
+  }
+
+  .row-between input[type="checkbox"]{
+    accent-color: var(--rust);
+    width: 15px; height: 15px;
+    cursor:pointer;
+  }
+
+  .row-between a{
+    color: var(--moss);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .row-between a:hover{ text-decoration: underline; }
+
+  button.submit{
+    margin-top: 0.3rem;
+    padding: 0.85rem 1rem;
+    background: var(--moss-deep);
+    color: var(--parchment);
+    border: none;
+    border-radius: 4px;
+    font-family: 'Work Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.96rem;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+
+  button.submit:hover{ background: var(--moss); }
+  button.submit:active{ transform: scale(0.99); }
+  button.submit:focus-visible{ outline: 2px solid var(--rust); outline-offset: 2px; }
+
+  .divider{
+    display:flex; align-items:center; gap: 0.8rem;
+    color: #B3AD9A;
+    font-family:'Space Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    margin: 0.4rem 0;
+  }
+  .divider::before, .divider::after{
+    content:""; flex:1; height:1px; background: #D8D0BC;
+  }
+
+  .footer-note{
+    margin-top: 2rem;
+    font-size: 0.88rem;
+    color: #6b6a5f;
+    text-align:center;
+  }
+  .footer-note a{ color: var(--rust); font-weight:600; text-decoration:none; }
+  .footer-note a:hover{ text-decoration: underline; }
+
+  .error-msg{
+    font-size: 0.82rem;
+    color: var(--rust);
+    font-family: 'Space Mono', monospace;
+    display:none;
+    margin-top: -0.6rem;
+  }
+
+  @media (max-width: 860px){
+    body{ grid-template-columns: 1fr; }
+    .field{ display:none; }
+    .desk{ padding: 2rem 1.4rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+  <section class="field" aria-hidden="true">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M12 2 C7 6 4 10 4 14 a8 8 0 0 0 16 0 c0 -4 -3 -8 -8 -12z"/>
+        <path d="M12 8 v10"/>
+      </svg>
+      Fieldnote
+    </div>
+
+    <div class="field-main">
+      <span class="eyebrow">Log 004 — Entry resumed</span>
+      <h1>Every observation deserves a record.</h1>
+      <p>Sign back in to pick up where your last entry left off — notes, coordinates, and specimens all kept in order.</p>
+    </div>
+
+    <div class="specimen">
+      <span>LAT 45.52 · LON -122.68</span>
+      <span>EST. 2024</span>
+    </div>
+  </section>
+
+  <section class="desk">
+    <div class="card">
+      <div class="card-head">
+        <span class="tag">Welcome back</span>
+        <h2>Sign in to your journal</h2>
+        <p class="sub">Enter your details to continue your fieldwork.</p>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="field-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="username">
+          <span class="stamp">FIELD 01</span>
+        </div>
+
+        <div class="field-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="••••••••" required autocomplete="current-password">
+          <span class="stamp">FIELD 02</span>
+        </div>
+
+        <p class="error-msg" id="errorMsg">Check your email and password, then try again.</p>
+
+        <div class="row-between">
+          <label><input type="checkbox" name="remember"> Keep me signed in</label>
+          <a href="#">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="submit">Sign in</button>
+      </form>
+
+      <div class="divider">OR</div>
+
+      <p class="footer-note">New to Fieldnote? <a href="#">Create an account</a></p>
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const errorMsg = document.getElementById('errorMsg');
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+
+      if(!email || !password){
+        errorMsg.style.display = 'block';
+        return;
+      }
+      errorMsg.style.display = 'none';
+
+      // Placeholder for real authentication logic.
+      const btn = form.querySelector('.submit');
+      const original = btn.textContent;
+      btn.textContent = 'Signing in…';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.disabled = false;
+      }, 1200);
+    });
+  </script>
+
+</body>
+</html>
